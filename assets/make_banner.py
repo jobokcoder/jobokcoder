@@ -1,4 +1,4 @@
-"""프로필 배너 SVG(notch-v7.svg)를 만든다. 실행: python3 assets/make_banner.py
+"""프로필 배너 SVG(notch-v8.svg)를 만든다. 실행: python3 assets/make_banner.py
 
 맥북 화면 위쪽 가장자리를 그린다. 닫힌 노치가 천천히 펼쳐지며
 양쪽 날개에 이름과 한 줄을 보여 주고, 마지막에 문구가 떠오른다.
@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OUT = HERE / "notch-v7.svg"
+OUT = HERE / "notch-v8.svg"
 
 W, H = 1200, 250
 CX = W // 2
@@ -24,7 +24,7 @@ ACCENT = "#FF7A1A"
 WALL, TITLE_C, SUB_C = "#1C1C1E", "#F5F5F7", "#8E8E93"
 
 NAME = "jobok"
-STATUS = "작은 앱 수집 중"
+STATUS = "오늘을 사는 중"
 LINE1 = "매끄러운 줄거리도, 빈틈없는 지도도, 특별한 무기도 없지만"
 LINE2 = "그럼에도"
 
@@ -129,7 +129,7 @@ def build() -> str:
 <g class="wing">
   <g transform="translate({CX - OPEN_HALF + 6}, 10)">{CAT}</g>
   <text x="{CX - OPEN_HALF + 42}" y="25" font-size="15" font-weight="600" fill="#F5F5F7">{NAME}</text>
-  <circle cx="{CX + OPEN_HALF - 126}" cy="20" r="3.5" fill="{ACCENT}"/>
+  <circle cx="{CX + OPEN_HALF - 122}" cy="20" r="3.5" fill="{ACCENT}"/>
   <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" font-weight="400" fill="#C7C7CC" text-anchor="end">{STATUS}</text>
 </g>
 
