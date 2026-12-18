@@ -3,6 +3,7 @@
 맥북 화면 위쪽 가장자리를 그린다. 노치가 한 번 펼쳐지며
 Relax 처럼 양쪽 날개에 이름과 한 줄 소개를 보여 준다.
 """
+import base64
 from pathlib import Path
 
 W, H = 1200, 250
@@ -11,6 +12,9 @@ NOTCH_H = 38
 CLOSED_HALF = 100   # 닫힌 노치 가운데 판의 절반 폭
 OPEN_HALF = 330     # 펼친 노치 가운데 판의 절반 폭
 ACCENT = "#FF7A1A"
+
+SERIF = base64.b64encode((Path(__file__).parent / "fonts" / "instrument-serif-italic-subset.woff2").read_bytes()).decode()
+SERIF_FACE = f"@font-face {{ font-family: 'ISerif'; font-style: italic; src: url(data:font/woff2;base64,{SERIF}) format('woff2'); }}"
 
 THEMES = {
     "dark": {"wall": "#1C1C1E", "title": "#F5F5F7", "sub": "#8E8E93"},
@@ -62,7 +66,9 @@ def build(theme: str) -> str:
   @media (prefers-reduced-motion: reduce) {{
     .mid, .capL, .capR, .wing, .reveal {{ animation: none; }}
   }}
+  {SERIF_FACE}
   text {{ font-family: {FONT}; }}
+  .en {{ font-family: 'ISerif', 'Instrument Serif', Georgia, serif; font-style: italic; }}
 </style>
 <rect width="{W}" height="{H}" fill="{t['wall']}"/>
 
@@ -76,13 +82,13 @@ def build(theme: str) -> str:
 
 <g class="wing">
   <g transform="translate({CX - OPEN_HALF + 6}, 10)">{CAT}</g>
-  <text x="{CX - OPEN_HALF + 42}" y="25" font-size="15" font-weight="600" fill="#F5F5F7">jobok</text>
+  <text x="{CX - OPEN_HALF + 42}" y="25" font-size="20" class="en" fill="#F5F5F7">jobok</text>
   <circle cx="{CX + OPEN_HALF - 126}" cy="20" r="3.5" fill="{ACCENT}"/>
   <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">작은 앱 수집 중</text>
 </g>
 
 <g class="reveal"><text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">쓰는 사람의 하루를 조금 가볍게</text>
-<text x="{CX}" y="198" font-size="20" fill="{t['sub']}" text-anchor="middle" letter-spacing="2">small things, made slowly, for someone.</text></g>
+<text x="{CX}" y="198" font-size="31" class="en" fill="{t['sub']}" text-anchor="middle" letter-spacing="0.3">small things, made slowly, for someone.</text></g>
 </svg>
 """
 
@@ -90,5 +96,5 @@ def build(theme: str) -> str:
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
-        (here / "notch-v4.svg").write_text(build(name), encoding="utf-8")
-        print("wrote", here / "notch-v4.svg")
+        (here / "notch-v5.svg").write_text(build(name), encoding="utf-8")
+        print("wrote", here / "notch-v5.svg")
