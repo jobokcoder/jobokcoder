@@ -46,19 +46,20 @@ def build(theme: str) -> str:
     shift = OPEN_HALF - CLOSED_HALF
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 한 줄 소개를 보여 주는 배너. 화면부터 서버까지, 끝까지 만듭니다.</desc>
+<desc id="d">맥북 노치가 펼쳐지며 이름과 만드는 중이라는 말을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
 <style>
   .mid {{ transform-box: fill-box; transform-origin: center; transform: scaleX({scale:.4f});
-          animation: mid .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }}
-  .capL {{ transform: translate({CX - OPEN_HALF}px, 0); animation: capL .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }}
-  .capR {{ transform: translate({CX + OPEN_HALF}px, 0) scaleX(-1); animation: capR .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }}
-  .wing {{ animation: fade .45s 1.55s ease-out both; }}
+          animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
+  .capL {{ transform: translate({CX - OPEN_HALF}px, 0); animation: capL .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
+  .capR {{ transform: translate({CX + OPEN_HALF}px, 0) scaleX(-1); animation: capR .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
+  .wing {{ animation: fade .45s 2.25s ease-out both; }}
+  .reveal {{ animation: fade 1.2s 2.7s ease-out both; }}
   @keyframes mid  {{ from {{ transform: scaleX(1); }} }}
   @keyframes capL {{ from {{ transform: translate({CX - CLOSED_HALF}px, 0); }} }}
   @keyframes capR {{ from {{ transform: translate({CX + CLOSED_HALF}px, 0) scaleX(-1); }} }}
   @keyframes fade {{ from {{ opacity: 0; }} }}
   @media (prefers-reduced-motion: reduce) {{
-    .mid, .capL, .capR, .wing {{ animation: none; }}
+    .mid, .capL, .capR, .wing, .reveal {{ animation: none; }}
   }}
   text {{ font-family: {FONT}; }}
 </style>
@@ -75,18 +76,18 @@ def build(theme: str) -> str:
 <g class="wing">
   <g transform="translate({CX - OPEN_HALF + 6}, 10)">{CAT}</g>
   <text x="{CX - OPEN_HALF + 42}" y="25" font-size="15" font-weight="600" fill="#F5F5F7">jobok</text>
-  <circle cx="{CX + OPEN_HALF - 138}" cy="20" r="3.5" fill="{ACCENT}"/>
-  <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">기획부터 배포까지</text>
+  <circle cx="{CX + OPEN_HALF - 80}" cy="20" r="3.5" fill="{ACCENT}"/>
+  <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">만드는 중</text>
 </g>
 
-<text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">화면부터 서버까지, 끝까지 만듭니다</text>
-<text x="{CX}" y="198" font-size="22" fill="{t['sub']}" text-anchor="middle">Full-stack developer for education products. Design-minded, AI-native.</text>
+<g class="reveal"><text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">부르기 전에는 조용합니다</text>
+<text x="{CX}" y="198" font-size="20" fill="{t['sub']}" text-anchor="middle" letter-spacing="2">quiet until called.</text></g>
 </svg>
 """
 
 
 if __name__ == "__main__":
     here = Path(__file__).parent
-    for name in THEMES:
+    for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
         (here / f"banner-{name}.svg").write_text(build(name), encoding="utf-8")
         print("wrote", here / f"banner-{name}.svg")

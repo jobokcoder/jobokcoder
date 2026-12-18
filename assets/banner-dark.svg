@@ -1,18 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 한 줄 소개를 보여 주는 배너. 화면부터 서버까지, 끝까지 만듭니다.</desc>
+<desc id="d">맥북 노치가 펼쳐지며 이름과 만드는 중이라는 말을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
 <style>
   .mid { transform-box: fill-box; transform-origin: center; transform: scaleX(3.3000);
-          animation: mid .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }
-  .capL { transform: translate(270px, 0); animation: capL .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }
-  .capR { transform: translate(930px, 0) scaleX(-1); animation: capR .7s .9s cubic-bezier(.2,.9,.25,1.08) both; }
-  .wing { animation: fade .45s 1.55s ease-out both; }
+          animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }
+  .capL { transform: translate(270px, 0); animation: capL .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }
+  .capR { transform: translate(930px, 0) scaleX(-1); animation: capR .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }
+  .wing { animation: fade .45s 2.25s ease-out both; }
+  .reveal { animation: fade 1.2s 2.7s ease-out both; }
   @keyframes mid  { from { transform: scaleX(1); } }
   @keyframes capL { from { transform: translate(500px, 0); } }
   @keyframes capR { from { transform: translate(700px, 0) scaleX(-1); } }
   @keyframes fade { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
-    .mid, .capL, .capR, .wing { animation: none; }
+    .mid, .capL, .capR, .wing, .reveal { animation: none; }
   }
   text { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif; }
 </style>
@@ -40,10 +41,10 @@
 </g>
 </g>
   <text x="312" y="25" font-size="15" font-weight="600" fill="#F5F5F7">jobok</text>
-  <circle cx="792" cy="20" r="3.5" fill="#FF7A1A"/>
-  <text x="924" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">기획부터 배포까지</text>
+  <circle cx="850" cy="20" r="3.5" fill="#FF7A1A"/>
+  <text x="924" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">만드는 중</text>
 </g>
 
-<text x="600" y="150" font-size="46" font-weight="700" fill="#F5F5F7" text-anchor="middle" letter-spacing="-0.5">화면부터 서버까지, 끝까지 만듭니다</text>
-<text x="600" y="198" font-size="22" fill="#8E8E93" text-anchor="middle">Full-stack developer for education products. Design-minded, AI-native.</text>
+<g class="reveal"><text x="600" y="150" font-size="46" font-weight="700" fill="#F5F5F7" text-anchor="middle" letter-spacing="-0.5">부르기 전에는 조용합니다</text>
+<text x="600" y="198" font-size="20" fill="#8E8E93" text-anchor="middle" letter-spacing="2">quiet until called.</text></g>
 </svg>
