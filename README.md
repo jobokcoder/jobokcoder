@@ -1,4 +1,4 @@
-<img src="assets/banner-dark.svg" width="100%" alt="닫혀 있던 맥북 노치가 천천히 열리며 jobok 이름과 '만드는 중'을 보여 준다. 부르기 전에는 조용합니다.">
+<img src="assets/notch.svg" width="100%" alt="닫혀 있던 맥북 노치가 천천히 열리며 jobok 이름과 '만드는 중'을 보여 준다. 부르기 전에는 조용합니다.">
 
 <br>
 

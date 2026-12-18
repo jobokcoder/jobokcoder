@@ -89,5 +89,5 @@ def build(theme: str) -> str:
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
-        (here / f"banner-{name}.svg").write_text(build(name), encoding="utf-8")
+        (here / "notch.svg").write_text(build(name), encoding="utf-8")
         print("wrote", here / f"banner-{name}.svg")
