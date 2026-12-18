@@ -1,10 +1,18 @@
-"""프로필 배너(라이트·다크) SVG 를 만든다. 실행: python3 assets/make_banner.py
+"""프로필 배너 SVG(notch-v6.svg)를 만든다. 실행: python3 assets/make_banner.py
 
-맥북 화면 위쪽 가장자리를 그린다. 노치가 한 번 펼쳐지며
-Relax 처럼 양쪽 날개에 이름과 한 줄 소개를 보여 준다.
+맥북 화면 위쪽 가장자리를 그린다. 닫힌 노치가 천천히 펼쳐지며
+양쪽 날개에 이름과 한 줄을 보여 주고, 마지막에 문구가 떠오른다.
+
+글꼴: SUIT(OFL). 배너에 쓰는 글자만 잘라 assets/fonts/ 에 두고 SVG 안에 넣는다.
+문구를 바꾸면 fonttools 가 있는 파이썬으로 실행해 글꼴 조각을 다시 만든다.
+(SUIT 원본: ~/Library/Fonts/SUIT-*.otf 또는 SUIT_DIR 환경변수)
 """
 import base64
+import os
 from pathlib import Path
+
+HERE = Path(__file__).parent
+OUT = HERE / "notch-v6.svg"
 
 W, H = 1200, 250
 CX = W // 2
@@ -13,15 +21,53 @@ CLOSED_HALF = 100   # 닫힌 노치 가운데 판의 절반 폭
 OPEN_HALF = 330     # 펼친 노치 가운데 판의 절반 폭
 ACCENT = "#FF7A1A"
 
-SERIF = base64.b64encode((Path(__file__).parent / "fonts" / "instrument-serif-italic-subset.woff2").read_bytes()).decode()
-SERIF_FACE = f"@font-face {{ font-family: 'ISerif'; font-style: italic; src: url(data:font/woff2;base64,{SERIF}) format('woff2'); }}"
+WALL, TITLE_C, SUB_C = "#1C1C1E", "#F5F5F7", "#8E8E93"
 
-THEMES = {
-    "dark": {"wall": "#1C1C1E", "title": "#F5F5F7", "sub": "#8E8E93"},
-    "light": {"wall": "#E5E5EA", "title": "#1D1D1F", "sub": "#6E6E73"},
+NAME = "jobok"
+STATUS = "작은 앱 수집 중"
+TITLE = "쓰는 사람의 하루를 조금 가볍게"
+SUB = "small things, made slowly, for someone."
+
+# 굵기별로 쓰는 글자
+WEIGHTS = {
+    700: ("SUIT-Bold.otf", TITLE),
+    600: ("SUIT-SemiBold.otf", NAME),
+    400: ("SUIT-Regular.otf", STATUS + SUB),
 }
+FALLBACK = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif"
 
-FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif"
+
+def font_piece(weight: int) -> Path:
+    """굵기별 글꼴 조각. fonttools 와 SUIT 원본이 있으면 새로 자른다."""
+    src_name, text = WEIGHTS[weight]
+    piece = HERE / "fonts" / f"suit-{weight}-subset.woff2"
+    src = Path(os.environ.get("SUIT_DIR", Path.home() / "Library/Fonts")) / src_name
+    try:
+        from fontTools import subset
+    except ImportError:
+        subset = None
+    if subset and src.exists():
+        piece.parent.mkdir(exist_ok=True)
+        opts = subset.Options()
+        opts.flavor = "woff2"
+        opts.layout_features = ["kern", "liga"]
+        font = subset.load_font(str(src), opts)
+        sub = subset.Subsetter(opts)
+        sub.populate(text=text + " ")
+        sub.subset(font)
+        subset.save_font(font, str(piece), opts)
+    if not piece.exists():
+        raise SystemExit(f"글꼴 조각이 없습니다: {piece}. fonttools 와 SUIT 원본으로 실행하세요.")
+    return piece
+
+
+def font_faces() -> str:
+    faces = []
+    for w in WEIGHTS:
+        b64 = base64.b64encode(font_piece(w).read_bytes()).decode()
+        faces.append(f"@font-face {{ font-family: 'SUITB'; font-weight: {w}; src: url(data:font/woff2;base64,{b64}) format('woff2'); }}")
+    return "\n  ".join(faces)
+
 
 # 노치 왼쪽 끝 조각(오른쪽 끝이 x=0). 위쪽 귀(안으로 굽은 이음새)와 아래 둥근 모서리.
 CAP = (
@@ -29,7 +75,7 @@ CAP = (
     f"Q -19 {NOTCH_H} -6 {NOTCH_H} L 2 {NOTCH_H} L 2 0 Z"
 )
 
-# 자는 고양이(웅크린 모양). 원점 기준 약 24×16.
+# 자는 고양이(웅크린 모양). 원점 기준 약 24×16. 감은 눈과 ω 입.
 CAT = f"""
 <g fill="{ACCENT}">
   <path d="M1 16 Q1 6 10 6 L15 6 Q23 6 23 16 Z"/>
@@ -44,19 +90,21 @@ CAT = f"""
 </g>
 """
 
+EASE = "cubic-bezier(.2,.9,.25,1.08)"
 
-def build(theme: str) -> str:
-    t = THEMES[theme]
+
+def build() -> str:
     scale = OPEN_HALF / CLOSED_HALF
-    shift = OPEN_HALF - CLOSED_HALF
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 쓰는 사람의 하루를 조금 가볍게.</desc>
+<desc id="d">닫혀 있던 맥북 노치가 천천히 열리며 이름과 '{STATUS}'을 보여 주는 배너. {TITLE}.</desc>
 <style>
+  {font_faces()}
+  text {{ font-family: 'SUITB', {FALLBACK}; }}
   .mid {{ transform-box: fill-box; transform-origin: center; transform: scaleX({scale:.4f});
-          animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
-  .capL {{ transform: translate({CX - OPEN_HALF}px, 0); animation: capL .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
-  .capR {{ transform: translate({CX + OPEN_HALF}px, 0) scaleX(-1); animation: capR .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
+          animation: mid .7s 1.6s {EASE} both; }}
+  .capL {{ transform: translate({CX - OPEN_HALF}px, 0); animation: capL .7s 1.6s {EASE} both; }}
+  .capR {{ transform: translate({CX + OPEN_HALF}px, 0) scaleX(-1); animation: capR .7s 1.6s {EASE} both; }}
   .wing {{ animation: fade .45s 2.25s ease-out both; }}
   .reveal {{ animation: fade 1.2s 2.7s ease-out both; }}
   @keyframes mid  {{ from {{ transform: scaleX(1); }} }}
@@ -66,11 +114,8 @@ def build(theme: str) -> str:
   @media (prefers-reduced-motion: reduce) {{
     .mid, .capL, .capR, .wing, .reveal {{ animation: none; }}
   }}
-  {SERIF_FACE}
-  text {{ font-family: {FONT}; }}
-  .en {{ font-family: 'ISerif', 'Instrument Serif', Georgia, serif; font-style: italic; }}
 </style>
-<rect width="{W}" height="{H}" fill="{t['wall']}"/>
+<rect width="{W}" height="{H}" fill="{WALL}"/>
 
 <g fill="#000">
   <rect class="mid" x="{CX - CLOSED_HALF}" y="0" width="{CLOSED_HALF * 2}" height="{NOTCH_H}"/>
@@ -82,19 +127,19 @@ def build(theme: str) -> str:
 
 <g class="wing">
   <g transform="translate({CX - OPEN_HALF + 6}, 10)">{CAT}</g>
-  <text x="{CX - OPEN_HALF + 42}" y="25" font-size="20" class="en" fill="#F5F5F7">jobok</text>
+  <text x="{CX - OPEN_HALF + 42}" y="25" font-size="15" font-weight="600" fill="#F5F5F7">{NAME}</text>
   <circle cx="{CX + OPEN_HALF - 126}" cy="20" r="3.5" fill="{ACCENT}"/>
-  <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">작은 앱 수집 중</text>
+  <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" font-weight="400" fill="#C7C7CC" text-anchor="end">{STATUS}</text>
 </g>
 
-<g class="reveal"><text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">쓰는 사람의 하루를 조금 가볍게</text>
-<text x="{CX}" y="198" font-size="31" class="en" fill="{t['sub']}" text-anchor="middle" letter-spacing="0.3">small things, made slowly, for someone.</text></g>
+<g class="reveal">
+<text x="{CX}" y="150" font-size="46" font-weight="700" fill="{TITLE_C}" text-anchor="middle" letter-spacing="-0.5">{TITLE}</text>
+<text x="{CX}" y="196" font-size="21" font-weight="400" fill="{SUB_C}" text-anchor="middle" letter-spacing="0.5">{SUB}</text>
+</g>
 </svg>
 """
 
 
 if __name__ == "__main__":
-    here = Path(__file__).parent
-    for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
-        (here / "notch-v5.svg").write_text(build(name), encoding="utf-8")
-        print("wrote", here / "notch-v5.svg")
+    OUT.write_text(build(), encoding="utf-8")
+    print("wrote", OUT)

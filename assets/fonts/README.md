@@ -1,7 +1,7 @@
 # 폰트
 
-- `instrument-serif-italic-subset.woff2`: Instrument Serif Italic 에서 배너 영어 문구에 쓰는 글자만 남긴 파일.
-  - Copyright 2022 The Instrument Serif Project Authors
+- `suit-400/600/700-subset.woff2`: SUIT 에서 배너 문구에 쓰는 글자만 남긴 조각.
+  - SUIT, Copyright (c) sun.fo (https://sun.fo/suit)
   - SIL Open Font License 1.1: https://openfontlicense.org
-  - 출처: Google Fonts (https://fonts.google.com/specimen/Instrument+Serif)
-- 배너 영어 문구를 바꾸면 새 글자가 들어 있는지 확인하고, 없으면 Google Fonts CSS API 의 `text=` 로 다시 받는다.
+- 배너 문구를 바꾸면 fonttools 가 설치된 파이썬으로 `python assets/make_banner.py` 를 실행한다.
+  SUIT 원본(`~/Library/Fonts/SUIT-*.otf`, 또는 `SUIT_DIR`)에서 조각을 다시 만든다.
