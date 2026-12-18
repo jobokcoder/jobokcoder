@@ -2,11 +2,6 @@
 
 <br>
 
-<details>
-<summary>&nbsp;부르기</summary>
-
-<br>
-
 - 교육 서비스를 5년째 만들고 운영합니다. 학원 LMS, 대학 강의 영상, 실시간 자막·번역, 의대 실기 시험이 제 일입니다.
 - 디자인을 공부하다가 개발로 왔습니다. 그래서 일을 화면에서 시작합니다.
 - 녹화 앱부터 서버, CDN, 웹, 모바일 앱까지 만듭니다. 운영과 보안 점검도 제가 맡습니다.
@@ -45,4 +40,3 @@
 ![Whisper](https://img.shields.io/badge/Whisper-1D1D1F?style=flat-square&logo=openai&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini-1D1D1F?style=flat-square&logo=googlegemini&logoColor=8E75B2)
 
-</details>
