@@ -79,8 +79,8 @@ def build(theme: str) -> str:
   <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">Sayu 만드는 중</text>
 </g>
 
-<text x="{CX}" y="148" font-size="36" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">작고 조용한 맥 앱을 만듭니다</text>
-<text x="{CX}" y="190" font-size="18" fill="{t['sub']}" text-anchor="middle">I build small, calm tools for the Mac.</text>
+<text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">작고 조용한 맥 앱을 만듭니다</text>
+<text x="{CX}" y="198" font-size="22" fill="{t['sub']}" text-anchor="middle">I build small, calm tools for the Mac.</text>
 </svg>
 """
 
