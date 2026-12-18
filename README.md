@@ -1,4 +1,4 @@
-<img src="assets/notch-v6.svg" width="100%" alt="닫혀 있던 맥북 노치가 천천히 열리며 jobok 이름과 '작은 앱 수집 중'을 보여 준다. 쓰는 사람의 하루를 조금 가볍게.">
+<img src="assets/notch-v7.svg" width="100%" alt="닫혀 있던 맥북 노치가 천천히 열리며 jobok 이름과 '작은 앱 수집 중'을 보여 준다. 매끄러운 줄거리도, 빈틈없는 지도도, 특별한 무기도 없지만, 그럼에도.">
 
 <p align="center">
 <br>

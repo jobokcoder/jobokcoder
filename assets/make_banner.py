@@ -1,4 +1,4 @@
-"""프로필 배너 SVG(notch-v6.svg)를 만든다. 실행: python3 assets/make_banner.py
+"""프로필 배너 SVG(notch-v7.svg)를 만든다. 실행: python3 assets/make_banner.py
 
 맥북 화면 위쪽 가장자리를 그린다. 닫힌 노치가 천천히 펼쳐지며
 양쪽 날개에 이름과 한 줄을 보여 주고, 마지막에 문구가 떠오른다.
@@ -12,7 +12,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).parent
-OUT = HERE / "notch-v6.svg"
+OUT = HERE / "notch-v7.svg"
 
 W, H = 1200, 250
 CX = W // 2
@@ -25,14 +25,14 @@ WALL, TITLE_C, SUB_C = "#1C1C1E", "#F5F5F7", "#8E8E93"
 
 NAME = "jobok"
 STATUS = "작은 앱 수집 중"
-TITLE = "쓰는 사람의 하루를 조금 가볍게"
-SUB = "small things, made slowly, for someone."
+LINE1 = "매끄러운 줄거리도, 빈틈없는 지도도, 특별한 무기도 없지만"
+LINE2 = "그럼에도"
 
 # 굵기별로 쓰는 글자
 WEIGHTS = {
-    700: ("SUIT-Bold.otf", TITLE),
+    700: ("SUIT-Bold.otf", LINE2),
     600: ("SUIT-SemiBold.otf", NAME),
-    400: ("SUIT-Regular.otf", STATUS + SUB),
+    400: ("SUIT-Regular.otf", STATUS + LINE1),
 }
 FALLBACK = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR', 'Segoe UI', sans-serif"
 
@@ -97,7 +97,7 @@ def build() -> str:
     scale = OPEN_HALF / CLOSED_HALF
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">닫혀 있던 맥북 노치가 천천히 열리며 이름과 '{STATUS}'을 보여 주는 배너. {TITLE}.</desc>
+<desc id="d">닫혀 있던 맥북 노치가 천천히 열리며 이름과 '{STATUS}'을 보여 주는 배너. {LINE1}, {LINE2}.</desc>
 <style>
   {font_faces()}
   text {{ font-family: 'SUITB', {FALLBACK}; }}
@@ -106,13 +106,14 @@ def build() -> str:
   .capL {{ transform: translate({CX - OPEN_HALF}px, 0); animation: capL .7s 1.6s {EASE} both; }}
   .capR {{ transform: translate({CX + OPEN_HALF}px, 0) scaleX(-1); animation: capR .7s 1.6s {EASE} both; }}
   .wing {{ animation: fade .45s 2.25s ease-out both; }}
-  .reveal {{ animation: fade 1.2s 2.7s ease-out both; }}
+  .reveal1 {{ animation: fade 1.2s 2.7s ease-out both; }}
+  .reveal2 {{ animation: fade 1.4s 4.0s ease-out both; }}
   @keyframes mid  {{ from {{ transform: scaleX(1); }} }}
   @keyframes capL {{ from {{ transform: translate({CX - CLOSED_HALF}px, 0); }} }}
   @keyframes capR {{ from {{ transform: translate({CX + CLOSED_HALF}px, 0) scaleX(-1); }} }}
   @keyframes fade {{ from {{ opacity: 0; }} }}
   @media (prefers-reduced-motion: reduce) {{
-    .mid, .capL, .capR, .wing, .reveal {{ animation: none; }}
+    .mid, .capL, .capR, .wing, .reveal1, .reveal2 {{ animation: none; }}
   }}
 </style>
 <rect width="{W}" height="{H}" fill="{WALL}"/>
@@ -132,10 +133,8 @@ def build() -> str:
   <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" font-weight="400" fill="#C7C7CC" text-anchor="end">{STATUS}</text>
 </g>
 
-<g class="reveal">
-<text x="{CX}" y="150" font-size="46" font-weight="700" fill="{TITLE_C}" text-anchor="middle" letter-spacing="-0.5">{TITLE}</text>
-<text x="{CX}" y="196" font-size="21" font-weight="400" fill="{SUB_C}" text-anchor="middle" letter-spacing="0.5">{SUB}</text>
-</g>
+<text class="reveal1" x="{CX}" y="122" font-size="27" font-weight="400" fill="{SUB_C}" text-anchor="middle" letter-spacing="-0.2">{LINE1}</text>
+<text class="reveal2" x="{CX}" y="190" font-size="48" font-weight="700" fill="{TITLE_C}" text-anchor="middle" letter-spacing="-0.5">{LINE2}</text>
 </svg>
 """
 
