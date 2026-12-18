@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
+<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 쓰는 사람의 하루를 조금 가볍게.</desc>
 <style>
   .mid { transform-box: fill-box; transform-origin: center; transform: scaleX(3.3000);
           animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }
@@ -45,6 +45,6 @@
   <text x="924" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">작은 앱 수집 중</text>
 </g>
 
-<g class="reveal"><text x="600" y="150" font-size="46" font-weight="700" fill="#F5F5F7" text-anchor="middle" letter-spacing="-0.5">부르기 전에는 조용합니다</text>
-<text x="600" y="198" font-size="20" fill="#8E8E93" text-anchor="middle" letter-spacing="2">quiet until called.</text></g>
+<g class="reveal"><text x="600" y="150" font-size="46" font-weight="700" fill="#F5F5F7" text-anchor="middle" letter-spacing="-0.5">쓰는 사람의 하루를 조금 가볍게</text>
+<text x="600" y="198" font-size="20" fill="#8E8E93" text-anchor="middle" letter-spacing="2">small things, made slowly, for someone.</text></g>
 </svg>

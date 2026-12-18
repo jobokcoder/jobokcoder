@@ -46,7 +46,7 @@ def build(theme: str) -> str:
     shift = OPEN_HALF - CLOSED_HALF
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
+<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 쓰는 사람의 하루를 조금 가볍게.</desc>
 <style>
   .mid {{ transform-box: fill-box; transform-origin: center; transform: scaleX({scale:.4f});
           animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }}
@@ -80,8 +80,8 @@ def build(theme: str) -> str:
   <text x="{CX + OPEN_HALF - 6}" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">작은 앱 수집 중</text>
 </g>
 
-<g class="reveal"><text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">부르기 전에는 조용합니다</text>
-<text x="{CX}" y="198" font-size="20" fill="{t['sub']}" text-anchor="middle" letter-spacing="2">quiet until called.</text></g>
+<g class="reveal"><text x="{CX}" y="150" font-size="46" font-weight="700" fill="{t['title']}" text-anchor="middle" letter-spacing="-0.5">쓰는 사람의 하루를 조금 가볍게</text>
+<text x="{CX}" y="198" font-size="20" fill="{t['sub']}" text-anchor="middle" letter-spacing="2">small things, made slowly, for someone.</text></g>
 </svg>
 """
 
@@ -89,5 +89,5 @@ def build(theme: str) -> str:
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
-        (here / "notch-v2.svg").write_text(build(name), encoding="utf-8")
-        print("wrote", here / "notch-v2.svg")
+        (here / "notch-v3.svg").write_text(build(name), encoding="utf-8")
+        print("wrote", here / "notch-v3.svg")
