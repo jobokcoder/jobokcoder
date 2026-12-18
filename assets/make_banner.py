@@ -36,6 +36,7 @@ CAT = f"""
 <g fill="none" stroke="#000" stroke-width="1.3" stroke-linecap="round">
   <path d="M5 11 Q6.3 12.3 7.6 11"/>
   <path d="M10 11 Q11.3 12.3 12.6 11"/>
+  <path d="M7.4 13.6 Q8.1 14.6 8.8 13.6 Q9.5 14.6 10.2 13.6" stroke-width="1.1"/>
 </g>
 """
 
@@ -89,5 +90,5 @@ def build(theme: str) -> str:
 if __name__ == "__main__":
     here = Path(__file__).parent
     for name in ["dark"]:  # 신비주의 콘셉트: 라이트 모드에서도 어두운 배너만 쓴다
-        (here / "notch-v3.svg").write_text(build(name), encoding="utf-8")
-        print("wrote", here / "notch-v3.svg")
+        (here / "notch-v4.svg").write_text(build(name), encoding="utf-8")
+        print("wrote", here / "notch-v4.svg")
