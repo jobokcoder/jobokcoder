@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-labelledby="t d">
 <title id="t">jobok</title>
-<desc id="d">맥북 노치가 펼쳐지며 이름과 만드는 중이라는 말을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
+<desc id="d">맥북 노치가 펼쳐지며 이름과 '작은 앱 수집 중'을 보여 주는 배너. 부르기 전에는 조용합니다.</desc>
 <style>
   .mid { transform-box: fill-box; transform-origin: center; transform: scaleX(3.3000);
           animation: mid .7s 1.6s cubic-bezier(.2,.9,.25,1.08) both; }
@@ -41,8 +41,8 @@
 </g>
 </g>
   <text x="312" y="25" font-size="15" font-weight="600" fill="#F5F5F7">jobok</text>
-  <circle cx="850" cy="20" r="3.5" fill="#FF7A1A"/>
-  <text x="924" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">만드는 중</text>
+  <circle cx="804" cy="20" r="3.5" fill="#FF7A1A"/>
+  <text x="924" y="25" font-size="14" fill="#C7C7CC" text-anchor="end">작은 앱 수집 중</text>
 </g>
 
 <g class="reveal"><text x="600" y="150" font-size="46" font-weight="700" fill="#F5F5F7" text-anchor="middle" letter-spacing="-0.5">부르기 전에는 조용합니다</text>
