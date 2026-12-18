@@ -39,6 +39,8 @@ Claude Code 의 스킬과 훅으로 제 개발 흐름을 직접 설계해서 씁
 강의실에서 학생 화면까지, 교육 영상 플랫폼의 모든 단계를 만들었습니다.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/flow-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/flow-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/flow-dark.svg">
   <img src="assets/flow-light.svg" width="100%" alt="녹화 앱, 업로드·변환 서버, 전송·스트리밍, 웹 서비스, 모바일 앱으로 이어지는 흐름. 그 아래에 AI 자막·번역과 운영이 있다.">
 </picture>
@@ -50,6 +52,8 @@ Claude Code 의 스킬과 훅으로 제 개발 흐름을 직접 설계해서 씁
 깃허브 기여는 5년 동안 1만 회가 넘습니다. 2026년에는 AI 와 함께 일하면서 한 해에 5,870회가 되었습니다.
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/timeline-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/timeline-narrow-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/timeline-dark.svg">
   <img src="assets/timeline-light.svg" width="100%" alt="연도별 깃허브 기여. 2021년 302, 2022년 763, 2023년 1,709, 2024년 1,038, 2025년 892, 2026년 5,870.">
 </picture>
